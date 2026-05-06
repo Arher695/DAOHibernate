@@ -1,6 +1,3 @@
-DROP TABLE IF EXISTS orders;
-DROP TABLE IF EXISTS customers;
-
 CREATE TABLE customers (
     id BIGSERIAL PRIMARY KEY,
     name VARCHAR(50) NOT NULL,
