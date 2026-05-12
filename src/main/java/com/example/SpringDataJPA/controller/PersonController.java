@@ -24,13 +24,13 @@ public class PersonController {
     // GET /persons/by-city?city=Moscow
     @GetMapping("/by-city")
     public List<Person> getPersonsByCity(@RequestParam String city) {
-        return personRepository.findByCityOfLivingIgnoreCase(city);
+        return personRepository.getPersonsByCity(city);
     }
 
     // GET /persons/younger-than?age=30
     @GetMapping("/younger-than")
     public List<Person> getPersonsYoungerThan(@RequestParam int age) {
-        return personRepository.findByAgeLessThanOrderByAgeAsc(age);
+        return personRepository.getPersonsYoungerThan(age);
     }
 
     // GET /persons/find?name=Ivan&surname=Ivanov
