@@ -15,14 +15,14 @@ import java.util.Optional;
 public interface PersonRepository extends JpaRepository<Person, PersonId> {
 
     // Все люди в указанном городе (без учёта регистра)
-    @Query("SELECT p FROM Person p WHERE LOWER(p.cityOfLiving) = LOWER(:city)")
+    @Query(value = "SELECT * FROM persons WHERE LOWER(city_of_living) = LOWER(:city)", nativeQuery = true)
     List<Person> getPersonsByCity(@Param("city") String city);
 
     // Люди младше возраста, отсортированы по возрасту
-    @Query("SELECT p FROM Person p WHERE p.age < :age ORDER BY p.age ASC")
+    @Query(value = "SELECT * FROM persons WHERE age < :age ORDER BY age ASC", nativeQuery = true)
     List<Person> getPersonsYoungerThan(@Param("age") int age);
 
     // Поиск по имени и фамилии → Optional
-    @Query("SELECT p FROM Person p WHERE p.name = :name AND p.surname = :surname")
+    @Query(value = "SELECT * FROM persons WHERE name = :name AND surname = :surname", nativeQuery = true)
     Optional<Person> findByNameAndSurname(@Param("name") String name, @Param("surname") String surname);
 }
